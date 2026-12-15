@@ -109,8 +109,8 @@ function draw(){
  $('fb').innerHTML=rows(grp(sf_,1,(k,v)=>[k,v.length,fc(k),`${v.length} rapports · ${np(v)} proj.`,'f|'+k,k===f]));
  const sw_=S.filter(s=>ok(s)&&okp(s)),cnt=WA.map((x,k)=>sw_.filter(s=>s[2]===wi[k]).length),mx=Math.max(1,...cnt);
  $('tl').innerHTML=WA.map((x,k)=>`<div${wi[k]<0?'':` data-k="w|${wi[k]}" tabindex="0" role="button"`} class="${w!==''&&+w===wi[k]?'on':''}" title="${lw(x)} : ${cnt[k]}"><span>${cnt[k]||''}</span><i style="height:${cnt[k]/mx*90}px"></i><b>S${ew(x)}</b></div>`).join('');
- const pr={};cs.forEach(r=>{(pr[r[2]]=pr[r[2]]||new Set()).add(r[4])});
- $('cb').innerHTML=rows(Object.entries(pr).map(([p,s])=>[p,s.size,'var(--b)',`${s.size} centres`]).sort((a,b)=>b[1]-a[1]));
+ const pr={};C.filter(r=>ok(r)&&okw(r[6])&&(z_<0||r[5]===z_)).forEach(r=>{(pr[r[2]]=pr[r[2]]||new Set()).add(r[4])});
+ $('cb').innerHTML=rows(Object.entries(pr).map(([p,s])=>[p,s.size,'var(--b)',`${s.size} centres`,'p|'+p,p===pv]).sort((a,b)=>b[1]-a[1]));
  $('cn').textContent=`${new Set(cs.map(r=>r[5])).size} zones de santé. Un centre appuyé par deux organisations n'est compté qu'une fois.`;
  const PS=['En cours','Terminé','Planifié'],cp={};S.filter(s=>okb(s)&&okw(s[2])&&okp(s)&&tyk(s)).forEach(s=>{cp[s[4]]=1});const pn_=k=>Object.keys(cp).filter(id=>SPg[id]===k).length,SP=SPg;
  $('pst').innerHTML=[['',`Tous (${Object.keys(cp).length})`],...PS.map(k=>[k,`${k==='Terminé'?'Terminés':k==='Planifié'?'Planifiés':k} (${pn_(k)})`])].map(([k,l])=>`<button role="tab" data-pf="${k}" aria-selected="${st===k}">${l}</button>`).join('');
@@ -164,8 +164,8 @@ $('q').innerHTML=[`Soutien alimentaire : les repas chauds des enfants et des adu
 function tab(n){['p0','p1','p2','p3','p4'].forEach((s,i)=>{$(s).hidden=i!==n;$('t'+i).setAttribute('aria-selected',i===n)})}
 [0,1,2,3,4].forEach(i=>$('t'+i).onclick=()=>tab(i));
 $('pst').addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;$('ss').value=b.dataset.pf;draw()});
-const clk=e=>{const b=e.target.closest('[data-k]');if(!b)return;const [k,v]=b.dataset.k.split('|'),id={o:'so',f:'sf',w:'sw'}[k];$(id).value=$(id).value===v?'':v;draw()};
-['ob','fb','tl'].forEach(i=>{$(i).addEventListener('click',clk);$(i).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clk(e)}})});
+const clk=e=>{const b=e.target.closest('[data-k]');if(!b)return;const [k,v]=b.dataset.k.split('|'),id={o:'so',f:'sf',w:'sw',p:'sp'}[k];$(id).value=$(id).value===v?'':v;draw()};
+['ob','fb','tl','cb'].forEach(i=>{$(i).addEventListener('click',clk);$(i).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();clk(e)}})});
 $('rs').onclick=()=>{['so','sf','sp','sw','sz','sy'].forEach(i=>{$(i).value=''});$('ss').value='';draw()};
 
 ['so','sf','sp','sw','sz','ss','sy'].forEach(i=>$(i).addEventListener('change',draw));draw();
